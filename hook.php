@@ -82,7 +82,7 @@ function plugin_suitecrm_uninstall(): bool
 {
     global $DB;
 
-    CronTask::Unregister('Suitecrm');
+    CronTask::Unregister(SyncQueue::class);
     foreach ([
         'glpi_plugin_suitecrm_inbounds',
         'glpi_plugin_suitecrm_queues',

@@ -3,6 +3,7 @@
 include '../../../inc/includes.php';
 
 use GlpiPlugin\Suitecrm\ConfigRepository;
+use GlpiPlugin\Suitecrm\WebhookSignature;
 
 header('Content-Type: application/json; charset=utf-8');
 
@@ -22,11 +23,10 @@ $config = ConfigRepository::get();
 $secret = (string) ($config['webhook_secret'] ?? '');
 $signature = (string) ($_SERVER['HTTP_X_GLPI_SUITECRM_SIGNATURE'] ?? '');
 $timestamp = (string) ($_SERVER['HTTP_X_GLPI_SUITECRM_TIMESTAMP'] ?? '');
-if (!ctype_digit($timestamp) || abs(time() - (int) $timestamp) > 300) {
+if (!WebhookSignature::isTimestampFresh($timestamp)) {
     suitecrmWebhookResponse(401, ['error' => 'expired_or_missing_timestamp']);
 }
-$expected = 'sha256=' . hash_hmac('sha256', $timestamp . '.' . $raw, $secret);
-if ($secret === '' || !hash_equals($expected, $signature)) {
+if (!WebhookSignature::verify($secret, $timestamp, $raw, $signature)) {
     suitecrmWebhookResponse(401, ['error' => 'invalid_signature']);
 }
 

@@ -107,12 +107,13 @@ final class SyncQueue extends \CommonDBTM
         $link = count($linkIterator) ? $linkIterator->current() : null;
         $client = new SuiteCrmClient(ConfigRepository::get());
         $result = $client->upsertCase(TicketPayloadBuilder::build($ticket), $link['suitecrm_case_id'] ?? null);
+        $contactId = $result['contact_id'] ?? ($link['suitecrm_contact_id'] ?? null);
         $now = date('Y-m-d H:i:s');
 
         if ($link) {
             $DB->update('glpi_plugin_suitecrm_links', [
                 'suitecrm_case_id' => $result['case_id'],
-                'suitecrm_contact_id' => $result['contact_id'],
+                'suitecrm_contact_id' => $contactId,
                 'last_sync_at' => $now,
                 'date_mod' => $now,
             ], ['id' => (int) $link['id']]);
@@ -120,7 +121,7 @@ final class SyncQueue extends \CommonDBTM
             $DB->insert('glpi_plugin_suitecrm_links', [
                 'tickets_id' => (int) $row['tickets_id'],
                 'suitecrm_case_id' => $result['case_id'],
-                'suitecrm_contact_id' => $result['contact_id'],
+                'suitecrm_contact_id' => $contactId,
                 'last_sync_at' => $now,
                 'date_creation' => $now,
                 'date_mod' => $now,

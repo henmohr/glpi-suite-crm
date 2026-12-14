@@ -19,6 +19,7 @@ require_once __DIR__ . '/src/StatusMapper.php';
 require_once __DIR__ . '/src/TicketPayloadBuilder.php';
 require_once __DIR__ . '/src/SuiteCrmClient.php';
 require_once __DIR__ . '/src/SyncQueue.php';
+require_once __DIR__ . '/src/WebhookSignature.php';
 require_once __DIR__ . '/src/Config.php';
 
 function plugin_init_suitecrm(): void
