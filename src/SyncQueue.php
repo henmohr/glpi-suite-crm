@@ -58,7 +58,7 @@ final class SyncQueue extends \CommonDBTM
 
     public static function cronInfo($name): array
     {
-        return ['description' => 'Sincroniza chamados pendentes com o SuiteCRM'];
+        return ['description' => __('Synchronizes pending tickets with SuiteCRM', 'suitecrm')];
     }
 
     public static function cronProcess(CronTask $task): int
@@ -87,6 +87,9 @@ final class SyncQueue extends \CommonDBTM
             }
         }
 
+        // Depois dos tickets, para que os vínculos (Case) já existam.
+        $processed += AttachmentSync::processPending($task);
+
         return $processed > 0 ? 1 : 0;
     }
 
@@ -96,7 +99,7 @@ final class SyncQueue extends \CommonDBTM
 
         $ticket = new Ticket();
         if (!$ticket->getFromDB((int) $row['tickets_id'])) {
-            throw new RuntimeException('Ticket não encontrado.');
+            throw new RuntimeException(__('Ticket not found.', 'suitecrm'));
         }
 
         $linkIterator = $DB->request([

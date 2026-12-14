@@ -1,0 +1,137 @@
+# Traduções do plugin GLPI SuiteCRM Integration.
+# Domínio gettext: suitecrm. Gerado para uso com locales/<lang>.mo do GLPI.
+msgid ""
+msgstr ""
+"Project-Id-Version: glpi-suite-crm 0.2.0\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
+
+msgid "--- Public support history ---"
+msgstr ""
+
+msgid "Attachment skipped: \"%s\" exceeds the %d MB limit."
+msgstr ""
+
+msgid "Attachment skipped: \"%s\" has no file extension."
+msgstr ""
+
+msgid "Attachments larger than this are skipped, not sent to SuiteCRM."
+msgstr ""
+
+msgid "Base URL of the SuiteCRM instance, without a trailing slash."
+msgstr ""
+
+msgid "Configuration saved."
+msgstr ""
+
+msgid "Connection to SuiteCRM successful (logged in as %s)."
+msgstr ""
+
+msgid "Could not connect to SuiteCRM: %s"
+msgstr ""
+
+msgid "Could not read the document file."
+msgstr ""
+
+msgid "Created in SuiteCRM with the client_credentials grant type."
+msgstr ""
+
+msgid "Default entity for received tickets"
+msgstr ""
+
+msgid "Deployment originated from opportunity %s in SuiteCRM.\n\nAccount: %s\nContact: %s <%s>"
+msgstr ""
+
+msgid "Document not found."
+msgstr ""
+
+msgid "Enable synchronization"
+msgstr ""
+
+msgid "File attached to GLPI ticket #%d (%s, %s)."
+msgstr ""
+
+msgid "GLPI #%d attachment: %s"
+msgstr ""
+
+msgid "GLPI ↔ SuiteCRM Integration"
+msgstr ""
+
+msgid "Leave empty to keep the current one"
+msgstr ""
+
+msgid "Link the Case to the contact matching the requester e-mail"
+msgstr ""
+
+msgid "Maximum attachment size (MB)"
+msgstr ""
+
+msgid "Missing required configuration: %s."
+msgstr ""
+
+msgid "OAuth2 Client ID"
+msgstr ""
+
+msgid "OAuth2 Client Secret"
+msgstr ""
+
+msgid "Physical file of the document not found."
+msgstr ""
+
+msgid "Reverse webhook secret"
+msgstr ""
+
+msgid "Save"
+msgstr ""
+
+msgid "Shared with the SuiteCRM side that signs the opportunity.won webhooks."
+msgstr ""
+
+msgid "Source: GLPI"
+msgstr ""
+
+msgid "SuiteCRM Integration"
+msgstr ""
+
+msgid "SuiteCRM URL"
+msgstr ""
+
+msgid "SuiteCRM answered HTTP %1$d: %2$s"
+msgstr ""
+
+msgid "SuiteCRM did not return an access_token."
+msgstr ""
+
+msgid "SuiteCRM did not return the Case ID."
+msgstr ""
+
+msgid "SuiteCRM did not return the Note ID."
+msgstr ""
+
+msgid "Synchronize ticket attachments as Case notes"
+msgstr ""
+
+msgid "Synchronizes pending tickets with SuiteCRM"
+msgstr ""
+
+msgid "Test connection"
+msgstr ""
+
+msgid "The ticket has not been synchronized with SuiteCRM yet; the attachment stays queued."
+msgstr ""
+
+msgid "Ticket"
+msgstr ""
+
+msgid "Ticket not found."
+msgstr ""
+
+msgid "Ticket: #%s"
+msgstr ""
+
+msgid "Verify the SuiteCRM TLS certificate"
+msgstr ""
+
+msgid "What you need from SuiteCRM: the base URL plus the Client ID and Client Secret of an OAuth2 client with the <em>client_credentials</em> grant (SuiteCRM: Admin → OAuth2 Clients and Tokens)."
+msgstr ""
+
+msgid "[SuiteCRM] Deployment: %s"
+msgstr ""

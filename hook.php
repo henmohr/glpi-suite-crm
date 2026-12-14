@@ -1,5 +1,6 @@
 <?php
 
+use GlpiPlugin\Suitecrm\AttachmentSync;
 use GlpiPlugin\Suitecrm\SyncQueue;
 
 function plugin_suitecrm_install(): bool
@@ -69,6 +70,32 @@ function plugin_suitecrm_install(): bool
         ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci");
     }
 
+    if (!$DB->tableExists('glpi_plugin_suitecrm_attachments')) {
+        $DB->doQuery("CREATE TABLE `glpi_plugin_suitecrm_attachments` (
+            `id` int unsigned NOT NULL AUTO_INCREMENT,
+            `documents_id` int unsigned NOT NULL,
+            `tickets_id` int unsigned NOT NULL,
+            `suitecrm_note_id` varchar(36) DEFAULT NULL,
+            `status` varchar(20) NOT NULL DEFAULT 'pending',
+            `attempts` int unsigned NOT NULL DEFAULT 0,
+            `next_attempt_at` timestamp NULL DEFAULT NULL,
+            `last_error` text NULL,
+            `date_creation` timestamp NULL DEFAULT NULL,
+            `date_mod` timestamp NULL DEFAULT NULL,
+            PRIMARY KEY (`id`),
+            UNIQUE KEY `documents_id` (`documents_id`),
+            KEY `tickets_id` (`tickets_id`),
+            KEY `worker` (`status`, `next_attempt_at`)
+        ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci");
+    }
+
+    // Upgrade de instalações antigas: novas colunas de configuração.
+    foreach (['sync_attachments' => 'tinyint NOT NULL DEFAULT 1', 'max_attach_mb' => 'int unsigned NOT NULL DEFAULT 10'] as $field => $definition) {
+        if (!$DB->fieldExists('glpi_plugin_suitecrm_configs', $field)) {
+            $DB->doQuery("ALTER TABLE `glpi_plugin_suitecrm_configs` ADD `$field` $definition");
+        }
+    }
+
     CronTask::Register(SyncQueue::class, 'process', 60, [
         'comment' => 'Sincroniza chamados do GLPI com Cases do SuiteCRM',
         'mode'    => CronTask::MODE_EXTERNAL,
@@ -84,6 +111,7 @@ function plugin_suitecrm_uninstall(): bool
 
     CronTask::Unregister(SyncQueue::class);
     foreach ([
+        'glpi_plugin_suitecrm_attachments',
         'glpi_plugin_suitecrm_inbounds',
         'glpi_plugin_suitecrm_queues',
         'glpi_plugin_suitecrm_links',
@@ -115,5 +143,33 @@ function plugin_suitecrm_followup_changed(CommonDBTM $item): void
     $ticketId = (int) ($item->fields['items_id'] ?? 0);
     if (($item->fields['itemtype'] ?? Ticket::class) === Ticket::class && $ticketId > 0) {
         SyncQueue::enqueue($ticketId, 'followup.changed');
+    }
+}
+
+function plugin_suitecrm_document_added(CommonDBTM $item): void
+{
+    if (!empty($GLOBALS['PLUGIN_SUITECRM_IMPORTING']) || !($item instanceof Document_Item)) {
+        return;
+    }
+
+    $documentsId = (int) ($item->fields['documents_id'] ?? 0);
+    if ($documentsId <= 0) {
+        return;
+    }
+
+    $itemtype = (string) ($item->fields['itemtype'] ?? '');
+    $itemId = (int) ($item->fields['items_id'] ?? 0);
+    $ticketId = 0;
+    if ($itemtype === 'Ticket') {
+        $ticketId = $itemId;
+    } elseif ($itemtype === ITILFollowup::class && $itemId > 0) {
+        $followup = new ITILFollowup();
+        if ($followup->getFromDB($itemId) && ($followup->fields['itemtype'] ?? '') === 'Ticket') {
+            $ticketId = (int) $followup->fields['items_id'];
+        }
+    }
+
+    if ($ticketId > 0) {
+        AttachmentSync::enqueue($ticketId, $documentsId);
     }
 }

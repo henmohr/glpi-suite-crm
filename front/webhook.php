@@ -64,9 +64,9 @@ if (count($existing)) {
 $GLOBALS['PLUGIN_SUITECRM_IMPORTING'] = true;
 $ticket = new Ticket();
 $ticketId = $ticket->add([
-    'name' => '[SuiteCRM] Implantação: ' . $name,
+    'name' => sprintf(__('[SuiteCRM] Deployment: %s', 'suitecrm'), $name),
     'content' => sprintf(
-        "Implantação originada pela oportunidade %s no SuiteCRM.\n\nCliente: %s\nContato: %s <%s>",
+        __("Deployment originated from opportunity %s in SuiteCRM.\n\nAccount: %s\nContact: %s <%s>", 'suitecrm'),
         $suiteCrmId,
         (string) ($payload['account']['name'] ?? ''),
         (string) ($payload['contact']['name'] ?? ''),

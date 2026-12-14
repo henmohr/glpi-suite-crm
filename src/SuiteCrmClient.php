@@ -14,10 +14,18 @@ final class SuiteCrmClient
         $this->config = $config;
     }
 
-    public function testConnection(): void
+    /**
+     * Testa as credenciais e devolve os atributos do usuário autenticado.
+     *
+     * @return array atributos do usuário (endpoint /Api/V8/current-user)
+     */
+    public function testConnection(): array
     {
         $this->authenticate();
-        $this->request('GET', '/Api/V8/current-user');
+        $response = $this->request('GET', '/Api/V8/current-user');
+        $attributes = $response['data']['attributes'] ?? null;
+
+        return is_array($attributes) ? $attributes : [];
     }
 
     public function upsertCase(array $payload, ?string $caseId = null): array
@@ -33,7 +41,7 @@ final class SuiteCrmClient
         $response = $this->request($caseId ? 'PATCH' : 'POST', '/Api/V8/module', ['data' => $data]);
         $resultId = (string) ($response['data']['id'] ?? $caseId ?? '');
         if ($resultId === '') {
-            throw new RuntimeException('SuiteCRM não retornou o ID do Case.');
+            throw new RuntimeException(__('SuiteCRM did not return the Case ID.', 'suitecrm'));
         }
 
         $contactId = null;
@@ -47,6 +55,48 @@ final class SuiteCrmClient
         return ['case_id' => $resultId, 'contact_id' => $contactId];
     }
 
+    /**
+     * Cria uma Note com arquivo anexada a um Case do SuiteCRM.
+     *
+     * @param array $note name, description, filename, mime, content (bytes)
+     * @return string id da Note criada
+     */
+    public function createNote(string $caseId, array $note): string
+    {
+        $response = $this->request('POST', '/Api/V8/module', [
+            'data' => [
+                'type' => 'Notes',
+                'attributes' => self::noteAttributes($caseId, $note),
+            ],
+        ]);
+        $noteId = (string) ($response['data']['id'] ?? '');
+        if ($noteId === '') {
+            throw new RuntimeException(__('SuiteCRM did not return the Note ID.', 'suitecrm'));
+        }
+
+        return $noteId;
+    }
+
+    /**
+     * Atributos JSON:API de uma Note com anexo.
+     *
+     * O SuiteCRM trata `filename` + `filecontents` (base64) como upload de
+     * arquivo (Api/V8 Service/ModuleService::addFileToNote) e usa
+     * `parent_type`/`parent_id` para vincular a Note ao Case.
+     */
+    public static function noteAttributes(string $caseId, array $note): array
+    {
+        return [
+            'name' => (string) ($note['name'] ?? ''),
+            'description' => (string) ($note['description'] ?? ''),
+            'filename' => (string) ($note['filename'] ?? ''),
+            'file_mime_type' => (string) ($note['mime'] ?? 'application/octet-stream'),
+            'filecontents' => base64_encode((string) ($note['content'] ?? '')),
+            'parent_type' => 'Cases',
+            'parent_id' => $caseId,
+        ];
+    }
+
     public function findContactByEmail(string $email): ?string
     {
         $query = http_build_query([
@@ -54,6 +104,7 @@ final class SuiteCrmClient
             'page' => ['size' => 1],
         ]);
         $response = $this->request('GET', '/Api/V8/module/Contacts?' . $query);
+
         return isset($response['data'][0]['id']) ? (string) $response['data'][0]['id'] : null;
     }
 
@@ -71,7 +122,10 @@ final class SuiteCrmClient
     {
         foreach (['suitecrm_url', 'client_id', 'client_secret'] as $key) {
             if (empty($this->config[$key])) {
-                throw new RuntimeException("Configuração obrigatória ausente: $key");
+                throw new RuntimeException(sprintf(
+                    __('Missing required configuration: %s.', 'suitecrm'),
+                    $key
+                ));
             }
         }
 
@@ -88,7 +142,7 @@ final class SuiteCrmClient
         );
         $this->accessToken = $response['access_token'] ?? null;
         if (!$this->accessToken) {
-            throw new RuntimeException('SuiteCRM não retornou um access_token.');
+            throw new RuntimeException(__('SuiteCRM did not return an access_token.', 'suitecrm'));
         }
     }
 
@@ -97,6 +151,7 @@ final class SuiteCrmClient
         if ($this->accessToken === null) {
             $this->authenticate();
         }
+
         return $this->rawRequest($method, $path, $body, true, $accepted);
     }
 
@@ -120,7 +175,7 @@ final class SuiteCrmClient
             CURLOPT_CUSTOMREQUEST => $method,
             CURLOPT_RETURNTRANSFER => true,
             CURLOPT_CONNECTTIMEOUT => 10,
-            CURLOPT_TIMEOUT => 30,
+            CURLOPT_TIMEOUT => 120,
             CURLOPT_HTTPHEADER => $headers,
             CURLOPT_SSL_VERIFYPEER => !empty($this->config['verify_tls']),
             CURLOPT_SSL_VERIFYHOST => !empty($this->config['verify_tls']) ? 2 : 0,
@@ -133,14 +188,21 @@ final class SuiteCrmClient
         if ($raw === false) {
             $error = curl_error($handle);
             curl_close($handle);
-            throw new RuntimeException('Erro de conexão com SuiteCRM: ' . $error);
+            throw new RuntimeException(sprintf(
+                __('Could not connect to SuiteCRM: %s', 'suitecrm'),
+                $error
+            ));
         }
         $status = (int) curl_getinfo($handle, CURLINFO_RESPONSE_CODE);
         curl_close($handle);
         $decoded = $raw !== '' ? json_decode($raw, true) : [];
         if (!in_array($status, $accepted, true)) {
             $detail = $decoded['errors'][0]['detail'] ?? $decoded['message'] ?? mb_substr($raw, 0, 500);
-            throw new RuntimeException("SuiteCRM respondeu HTTP $status: $detail");
+            throw new RuntimeException(sprintf(
+                __('SuiteCRM answered HTTP %1$d: %2$s', 'suitecrm'),
+                $status,
+                (string) $detail
+            ));
         }
 
         return is_array($decoded) ? $decoded : [];

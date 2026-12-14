@@ -16,7 +16,7 @@ final class TicketPayloadBuilder
         return [
             'ticket_id' => $id,
             'attributes' => [
-                'name' => sprintf('[GLPI #%d] %s', $id, (string) ($ticket->fields['name'] ?? 'Chamado')),
+                'name' => sprintf('[GLPI #%d] %s', $id, (string) ($ticket->fields['name'] ?? __('Ticket', 'suitecrm'))),
                 'description' => self::description($ticket),
                 'status' => StatusMapper::caseStatus((int) ($ticket->fields['status'] ?? 1)),
                 'priority' => StatusMapper::casePriority((int) ($ticket->fields['priority'] ?? 3)),
@@ -30,7 +30,7 @@ final class TicketPayloadBuilder
         global $DB;
 
         $content = html_entity_decode(strip_tags((string) ($ticket->fields['content'] ?? '')), ENT_QUOTES | ENT_HTML5, 'UTF-8');
-        $parts = [trim($content), 'Origem: GLPI', 'Ticket: #' . $ticket->getID()];
+        $parts = [trim($content), __('Source: GLPI', 'suitecrm'), sprintf(__('Ticket: #%s', 'suitecrm'), $ticket->getID())];
         $followups = $DB->request([
             'SELECT' => ['content', 'date', 'users_id'],
             'FROM' => 'glpi_itilfollowups',
@@ -43,7 +43,7 @@ final class TicketPayloadBuilder
             'LIMIT' => 100,
         ]);
         if (count($followups)) {
-            $parts[] = "--- Histórico público do atendimento ---";
+            $parts[] = __('--- Public support history ---', 'suitecrm');
             foreach ($followups as $followup) {
                 $author = 'GLPI';
                 if (!empty($followup['users_id'])) {

@@ -13,17 +13,25 @@ if (isset($_POST['save']) || isset($_POST['test'])) {
     ConfigRepository::save($_POST);
     if (isset($_POST['test'])) {
         try {
-            (new SuiteCrmClient(ConfigRepository::get()))->testConnection();
-            Session::addMessageAfterRedirect('Conexão com o SuiteCRM realizada com sucesso.', true, INFO);
+            $user = (new SuiteCrmClient(ConfigRepository::get()))->testConnection();
+            $who = trim(($user['first_name'] ?? '') . ' ' . ($user['last_name'] ?? ''));
+            if ($who === '') {
+                $who = (string) ($user['user_name'] ?? '');
+            }
+            Session::addMessageAfterRedirect(
+                sprintf(__('Connection to SuiteCRM successful (logged in as %s).', 'suitecrm'), $who !== '' ? $who : '?'),
+                true,
+                INFO
+            );
         } catch (Throwable $error) {
             Session::addMessageAfterRedirect($error->getMessage(), true, ERROR);
         }
     } else {
-        Session::addMessageAfterRedirect('Configuração salva.', true, INFO);
+        Session::addMessageAfterRedirect(__('Configuration saved.', 'suitecrm'), true, INFO);
     }
     Html::redirect($_SERVER['PHP_SELF']);
 }
 
-Html::header('Integração SuiteCRM', $_SERVER['PHP_SELF'], 'config', 'plugins');
+Html::header(__('SuiteCRM Integration', 'suitecrm'), $_SERVER['PHP_SELF'], 'config', 'plugins');
 Config::showConfigForm();
 Html::footer();

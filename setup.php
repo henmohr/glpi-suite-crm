@@ -10,7 +10,7 @@
 use GlpiPlugin\Suitecrm\Config;
 use GlpiPlugin\Suitecrm\SyncQueue;
 
-define('PLUGIN_SUITECRM_VERSION', '0.1.0');
+define('PLUGIN_SUITECRM_VERSION', '0.2.0');
 define('PLUGIN_SUITECRM_MIN_GLPI', '10.0.10');
 define('PLUGIN_SUITECRM_MAX_GLPI', '13.0.0');
 
@@ -19,6 +19,7 @@ require_once __DIR__ . '/src/StatusMapper.php';
 require_once __DIR__ . '/src/TicketPayloadBuilder.php';
 require_once __DIR__ . '/src/SuiteCrmClient.php';
 require_once __DIR__ . '/src/SyncQueue.php';
+require_once __DIR__ . '/src/AttachmentSync.php';
 require_once __DIR__ . '/src/WebhookSignature.php';
 require_once __DIR__ . '/src/Config.php';
 
@@ -44,6 +45,7 @@ function plugin_init_suitecrm(): void
     $PLUGIN_HOOKS['item_add']['suitecrm'] = [
         Ticket::class => 'plugin_suitecrm_ticket_changed',
         ITILFollowup::class => 'plugin_suitecrm_followup_changed',
+        Document_Item::class => 'plugin_suitecrm_document_added',
     ];
     $PLUGIN_HOOKS['item_update']['suitecrm'] = [
         Ticket::class => 'plugin_suitecrm_ticket_changed',

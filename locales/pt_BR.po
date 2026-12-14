@@ -1,0 +1,137 @@
+# Traduções do plugin GLPI SuiteCRM Integration.
+# Domínio gettext: suitecrm. Gerado para uso com locales/<lang>.mo do GLPI.
+msgid ""
+msgstr ""
+"Project-Id-Version: glpi-suite-crm 0.2.0\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
+
+msgid "--- Public support history ---"
+msgstr "--- Histórico público do atendimento ---"
+
+msgid "Attachment skipped: \"%s\" exceeds the %d MB limit."
+msgstr "Anexo ignorado: \"%s\" excede o limite de %d MB."
+
+msgid "Attachment skipped: \"%s\" has no file extension."
+msgstr "Anexo ignorado: \"%s\" não tem extensão de arquivo."
+
+msgid "Attachments larger than this are skipped, not sent to SuiteCRM."
+msgstr "Anexos maiores que isso são ignorados, não enviados ao SuiteCRM."
+
+msgid "Base URL of the SuiteCRM instance, without a trailing slash."
+msgstr "URL base da instalação do SuiteCRM, sem barra no final."
+
+msgid "Configuration saved."
+msgstr "Configuração salva."
+
+msgid "Connection to SuiteCRM successful (logged in as %s)."
+msgstr "Conexão com o SuiteCRM realizada com sucesso (usuário %s)."
+
+msgid "Could not connect to SuiteCRM: %s"
+msgstr "Erro de conexão com SuiteCRM: %s"
+
+msgid "Could not read the document file."
+msgstr "Não foi possível ler o arquivo do documento."
+
+msgid "Created in SuiteCRM with the client_credentials grant type."
+msgstr "Criado no SuiteCRM com o tipo de grant client_credentials."
+
+msgid "Default entity for received tickets"
+msgstr "Entidade padrão para tickets recebidos"
+
+msgid "Deployment originated from opportunity %s in SuiteCRM.\n\nAccount: %s\nContact: %s <%s>"
+msgstr "Implantação originada pela oportunidade %s no SuiteCRM.\n\nCliente: %s\nContato: %s <%s>"
+
+msgid "Document not found."
+msgstr "Documento não encontrado."
+
+msgid "Enable synchronization"
+msgstr "Ativar sincronização"
+
+msgid "File attached to GLPI ticket #%d (%s, %s)."
+msgstr "Arquivo anexado ao chamado GLPI #%d (%s, %s)."
+
+msgid "GLPI #%d attachment: %s"
+msgstr "Anexo do chamado GLPI #%d: %s"
+
+msgid "GLPI ↔ SuiteCRM Integration"
+msgstr "Integração GLPI ↔ SuiteCRM"
+
+msgid "Leave empty to keep the current one"
+msgstr "Deixe vazio para manter o atual"
+
+msgid "Link the Case to the contact matching the requester e-mail"
+msgstr "Vincular Case ao contato pelo e-mail do solicitante"
+
+msgid "Maximum attachment size (MB)"
+msgstr "Tamanho máximo de anexo (MB)"
+
+msgid "Missing required configuration: %s."
+msgstr "Configuração obrigatória ausente: %s."
+
+msgid "OAuth2 Client ID"
+msgstr "OAuth2 Client ID"
+
+msgid "OAuth2 Client Secret"
+msgstr "OAuth2 Client Secret"
+
+msgid "Physical file of the document not found."
+msgstr "Arquivo físico do documento não encontrado."
+
+msgid "Reverse webhook secret"
+msgstr "Segredo do webhook inverso"
+
+msgid "Save"
+msgstr "Salvar"
+
+msgid "Shared with the SuiteCRM side that signs the opportunity.won webhooks."
+msgstr "Compartilhado com o lado do SuiteCRM que assina os webhooks opportunity.won."
+
+msgid "Source: GLPI"
+msgstr "Origem: GLPI"
+
+msgid "SuiteCRM Integration"
+msgstr "Integração SuiteCRM"
+
+msgid "SuiteCRM URL"
+msgstr "URL do SuiteCRM"
+
+msgid "SuiteCRM answered HTTP %1$d: %2$s"
+msgstr "SuiteCRM respondeu HTTP %1$d: %2$s"
+
+msgid "SuiteCRM did not return an access_token."
+msgstr "SuiteCRM não retornou um access_token."
+
+msgid "SuiteCRM did not return the Case ID."
+msgstr "SuiteCRM não retornou o ID do Case."
+
+msgid "SuiteCRM did not return the Note ID."
+msgstr "SuiteCRM não retornou o ID da Note."
+
+msgid "Synchronize ticket attachments as Case notes"
+msgstr "Sincronizar anexos dos chamados como Notes do Case"
+
+msgid "Synchronizes pending tickets with SuiteCRM"
+msgstr "Sincroniza chamados pendentes com o SuiteCRM"
+
+msgid "Test connection"
+msgstr "Testar conexão"
+
+msgid "The ticket has not been synchronized with SuiteCRM yet; the attachment stays queued."
+msgstr "O chamado ainda não foi sincronizado com o SuiteCRM; o anexo permanece na fila."
+
+msgid "Ticket"
+msgstr "Chamado"
+
+msgid "Ticket not found."
+msgstr "Chamado não encontrado."
+
+msgid "Ticket: #%s"
+msgstr "Chamado: #%s"
+
+msgid "Verify the SuiteCRM TLS certificate"
+msgstr "Verificar certificado TLS do SuiteCRM"
+
+msgid "What you need from SuiteCRM: the base URL plus the Client ID and Client Secret of an OAuth2 client with the <em>client_credentials</em> grant (SuiteCRM: Admin → OAuth2 Clients and Tokens)."
+msgstr "O que você precisa do SuiteCRM: a URL base mais o Client ID e o Client Secret de um cliente OAuth2 com grant <em>client_credentials</em> (SuiteCRM: Admin → OAuth2 Clients and Tokens)."
+
+msgid "[SuiteCRM] Deployment: %s"
+msgstr "[SuiteCRM] Implantação: %s"
