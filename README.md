@@ -250,6 +250,37 @@ locales/                  # traduções (domínio: suitecrm)
 tests/                    # testes unitários (PHPUnit 10/11)
 ```
 
+## Roadmap — melhorias planejadas
+
+A serem implementadas em algum momento, na ordem sugerida:
+
+**Validação**
+
+- [ ] Smoke test em GLPI + SuiteCRM reais (instalar, configurar, criar chamado e anexo, conferir Case/Note criados)
+
+**Operação**
+
+- [ ] Aba "Status da sincronização" na configuração: itens pendentes/falhos/skipped, com botão **reprocessar** (hoje só se consulta o banco direto)
+- [ ] Purga automática dos itens `done` antigos (ex.: 30 dias) nas duas filas, no mesmo cron
+- [ ] `plugin_suitecrm_check_config` avisando na tela de plugins quando URL/client não estiverem preenchidos
+
+**Funcionalidades**
+
+- [ ] Solicitante do chamado criado pelo webhook: criar/vincular o contato do SuiteCRM no GLPI e setar como *requester* (hoje os dados vão só no texto)
+- [ ] Vincular todos os solicitantes como Contatos do Case (hoje apenas o primeiro)
+- [ ] Documentos do GLPI sem arquivo físico (só URL) virarem Note de texto com o link
+
+**Projeto**
+
+- [ ] CI no GitHub Actions (lint + phpunit em PHP 8.1–8.3)
+- [ ] Tag `v0.2.0` + CHANGELOG
+- [ ] Novos idiomas via `locales/<lang>.po` (o `.pot` já está pronto)
+
+Fora de escopo (decisão do projeto):
+
+- Sincronização reversa de status (Case → ticket)
+- Anexos no sentido SuiteCRM → GLPI
+
 ## Limitações conhecidas
 
 - Sincronização GLPI → SuiteCRM é unidirecional (o Case criado não alimenta os campos do ticket de volta).
